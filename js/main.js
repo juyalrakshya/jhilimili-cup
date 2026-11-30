@@ -394,14 +394,10 @@ function schedulePage() {
 
 
 
-/* ==========================================
-   JHILI-MILI CUP — UPDATED TOURNAMENT BRACKET
-========================================== */
 
 
-/* ==========================================
-   JHILI-MILI CUP — FINAL TOURNAMENT BRACKET
-========================================== */
+
+/* JHILI-MILI CUP — FINAL TOURNAMENT BRACKET */
 
 // Opening round — 16 teams
 const OPENING_MATCHUPS = [
@@ -499,9 +495,7 @@ const FINAL_STANDINGS = [
 ];
 
 
-/* ==========================================
-   BRACKET COMPONENTS
-========================================== */
+/* BRACKET COMPONENTS */
 
 function simpleMatchCard(teams, winner = null, round = "") {
   return `
@@ -592,10 +586,7 @@ function standingsCard() {
   `;
 }
 
-/* ==========================================
-   TOURNAMENT POINTS SYSTEM
-   Each game  win = 2 points
-========================================== */
+/* TOURNAMENT POINTS SYSTEM - Each game  win = 2 points */
 
 function getTournamentPoints() {
   // Start every team at zero points.
@@ -631,7 +622,7 @@ function getTournamentPoints() {
   // Grand-final winner
   awardPoints(GRAND_FINAL.winner);
 
-  // Work out each team's final tournament status.
+  // Work out each team's final tournament status
   function getTeamStatus(team) {
     const finalPosition = FINAL_STANDINGS.find(
       item => item.team === team
@@ -666,7 +657,7 @@ function getTournamentPoints() {
     return "OPENING ROUND";
   }
 
-  // Create the leaderboard.
+  // Creating the leaderboard
   return Object.entries(points)
     .map(([team, total]) => ({
       team,
@@ -679,7 +670,7 @@ function getTournamentPoints() {
         return b.points - a.points;
       }
 
-      // Use final placement to break ties between podium teams.
+      // Use final placement to break ties between podium teams
       const rankA = FINAL_STANDINGS.findIndex(
         item => item.team === a.team
       );
@@ -694,16 +685,14 @@ function getTournamentPoints() {
         return rankA - rankB;
       }
 
-      // Otherwise preserve the original opening-round order.
+      // Otherwise preserve the original opening-round order
       return OPENING_MATCHUPS.flat().indexOf(a.team) -
         OPENING_MATCHUPS.flat().indexOf(b.team);
     });
 }
 
 
-/* ==========================================
-   TOURNAMENT POINTS TABLE
-========================================== */
+/* TOURNAMENT POINTS TABLE */
 
 function pointsTable() {
   const teams = getTournamentPoints();
@@ -754,9 +743,7 @@ function pointsTable() {
 }
 
 
-/* ==========================================
-   BRACKET PAGE
-========================================== */
+/* BRACKET PAGE */
 
 function bracketPage() {
   return `
@@ -972,18 +959,14 @@ function bracketPage() {
 }
 
 
-/* ==========================================
-   BRACKET SETUP
-========================================== */
+/* BRACKET SETUP */
 
 function setupBracketWires() {
 
 }
 
 
-/* ==========================================
-   RESULTS PAGE
-========================================== */
+/* RESULTS PAGE */
 
 function resultsPage() {
   return `
@@ -1585,7 +1568,7 @@ function setupRegistration() {
       subName || subRiot || subDiscord
     );
 
-    // If any substitute detail is entered, require the name and Riot ID.
+    // If any substitute detail is entered, require the name and Riot ID
     if (hasSubstitute && (!subName || !subRiot)) {
       event.preventDefault();
 
